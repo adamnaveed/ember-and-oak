@@ -51,7 +51,7 @@ app.get('/book', (req, res) => {
   const party = Math.min(8, Math.max(1, Number(req.query.party) || 2));
   res.send(views.book(req.ctx({
     date, party, dates: bookingDates(), slots: availability(date, party), closed: isClosed(date),
-    values: { date, party },
+    values: { date, party, time: SLOTS.includes(req.query.time) ? req.query.time : undefined },
   })));
 });
 

@@ -89,7 +89,7 @@ Every page at desktop (1440px) and mobile (390px) widths is in [`docs/screenshot
 | --- | --- |
 | ![Menu](docs/screenshots/desktop/02-menu.png) | ![Mobile](docs/screenshots/mobile/01-home.png) |
 
-The images in `docs/` were rendered from the running app with an HTML/CSS rendering engine, and the video scrolls through those renders. To capture pixel-perfect screenshots and a real screen recording in Chrome, start the app and run `npx playwright install chromium` once, then `npm run capture`.
+The screenshots were rendered from the running app with an HTML/CSS rendering engine (no browser was available where this was built). The walkthrough video is assembled from those renders: it pauses on each view, shows the cursor clicking the real buttons and typing into the real fields, follows each click to the page the app actually returns, shows the mobile layout inside a phone, and has original background music composed in code (no third-party audio). For real Chrome screenshots and a screen recording, start the app, run `npx playwright install chromium` once, then `npm run capture`.
 
 ## Notes
 
