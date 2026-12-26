@@ -1,0 +1,23 @@
+{
+  "name": "ember-and-oak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ember & Oak: concept website for a wood-fired bakery and coffee house, with table booking.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
+    "reset-db": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\"",
+    "capture": "node tools/capture.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

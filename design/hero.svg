@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c9a8"/><stop offset="1" stop-color="#d59b72"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9532c"/><stop offset="1" stop-color="#8f3b1c"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".5"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="loaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a5b"/><stop offset="1" stop-color="#9c5a2a"/></linearGradient>
+  </defs>
+  <rect width="600" height="640" fill="url(#bg)"/>
+  <rect width="600" height="640" fill="url(#glow)"/>
+  <!-- window -->
+  <rect x="330" y="60" width="200" height="230" rx="100" fill="#f7e6cf" opacity=".75"/>
+  <path d="M430 60v230M330 175h200" stroke="#d59b72" stroke-width="8"/>
+  <!-- shelf -->
+  <rect x="40" y="120" width="230" height="10" rx="5" fill="#7a4a2c"/>
+  <rect x="62" y="70" width="34" height="50" rx="8" fill="#5b3e2f"/><rect x="104" y="84" width="40" height="36" rx="8" fill="#f2e3cf"/><circle cx="196" cy="96" r="24" fill="#6f7f5c"/><rect x="186" y="96" width="20" height="24" fill="#6f7f5c"/>
+  <!-- table -->
+  <path d="M0 430 Q300 395 600 430 V640 H0Z" fill="url(#table)"/>
+  <!-- board + loaf -->
+  <ellipse cx="200" cy="470" rx="170" ry="40" fill="#6b3a1e" opacity=".45"/>
+  <rect x="40" y="430" width="300" height="40" rx="20" fill="#c99868"/>
+  <path d="M70 438c10-70 230-80 250 0z" fill="url(#loaf)"/>
+  <path d="M120 400c20-10 40-12 60-8M175 392c22-6 45-4 66 6M235 400c18 2 32 8 44 16" stroke="#f6deb8" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- cup -->
+  <ellipse cx="455" cy="512" rx="105" ry="26" fill="#6b3a1e" opacity=".45"/>
+  <ellipse cx="450" cy="500" rx="100" ry="24" fill="#fffaf3"/>
+  <path d="M380 420h140l-12 70a20 20 0 0 1-20 16h-76a20 20 0 0 1-20-16z" fill="#fffaf3"/>
+  <path d="M518 435c40-4 44 46 2 46" stroke="#fffaf3" stroke-width="12" fill="none"/>
+  <ellipse cx="450" cy="420" rx="70" ry="14" fill="#7a4a2c"/>
+  <path d="M430 418c8-8 30-8 40 0-10 6-30 6-40 0z" fill="#f2dcc0"/>
+  <path d="M425 380c-14-20 14-30 0-52M455 384c-14-22 16-32 2-58M485 380c-14-20 14-30 0-52" stroke="#fffaf3" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+  <!-- bun -->
+  <circle cx="290" cy="560" r="50" fill="#d38f4f"/><path d="M255 545c25-25 60-20 72 6M262 575c22 16 52 12 64-8" stroke="#f6deb8" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <g fill="#fffaf3" opacity=".8"><circle cx="270" cy="550" r="3"/><circle cx="300" cy="540" r="3"/><circle cx="310" cy="565" r="3"/><circle cx="282" cy="575" r="3"/></g>
+</svg>
