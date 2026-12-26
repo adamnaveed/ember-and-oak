@@ -189,8 +189,8 @@ function menu(ctx) {
       </li>`)}
     </ul>
   </section>`)}
-  <p class="menu-key">V vegetarian \u00b7 VG vegan \u00b7 GF gluten free. Please tell us about allergies when you order; our kitchen handles nuts, gluten and dairy.</p>
-</div>`.s,
+</div>
+<p class="wrap menu-key">V vegetarian \u00b7 VG vegan \u00b7 GF gluten free. Please tell us about allergies when you order; our kitchen handles nuts, gluten and dairy.</p>`.s,
   });
 }
 

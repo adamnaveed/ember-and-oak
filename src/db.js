@@ -2,7 +2,9 @@
 const path = require('node:path');
 const { openDb } = require('../lib/db');
 const { hashPassword } = require('../lib/auth');
-const { today, addDays } = require('../lib/dates');
+const { today, addDays, weekday } = require('../lib/dates');
+// The café is closed on Mondays, so demo bookings move to the next open day.
+const openDay = (n) => { let d = addDays(today(), n); while (weekday(d) === 1) d = addDays(d, n < 0 ? -1 : 1); return d; };
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS menu_items (
@@ -57,14 +59,15 @@ function seed(db) {
 
   const insBooking = db.prepare('INSERT INTO bookings (user_id, guest_name, date, time, party, notes, status) VALUES (?, ?, ?, ?, ?, ?, ?)');
   const t = today();
-  insBooking.run(demo, null, addDays(t, 2), '10:00', 2, 'Window table if possible', 'confirmed');
-  insBooking.run(demo, null, addDays(t, 9), '12:30', 4, 'Birthday brunch', 'confirmed');
-  insBooking.run(demo, null, addDays(t, -12), '09:30', 2, null, 'confirmed');
+  insBooking.run(demo, null, openDay(2), '10:00', 2, 'Window table if possible', 'confirmed');
+  insBooking.run(demo, null, openDay(9), '12:30', 4, 'Birthday brunch', 'confirmed');
+  insBooking.run(demo, null, openDay(-12), '09:30', 2, null, 'confirmed');
   // Other guests, so availability is realistic (Saturday 11:00 is fully booked).
   const guests = ['Priya', 'Tom', 'Aiko', 'Luca', 'Maya', 'Noah', 'Zara'];
   for (let d = 0; d < 14; d++) {
     const date = addDays(t, d);
-    const busy = new Date(`${date}T12:00:00`).getDay() === 6;
+    if (weekday(date) === 1) continue;
+    const busy = weekday(date) === 6;
     ['09:00', '10:30', '11:00', '12:30', '13:00'].forEach((time, i) => {
       const covers = busy && time === '11:00' ? [6, 6, 6, 6] : [(d + i) % 5 + 2];
       covers.forEach((party, j) => insBooking.run(null, guests[(d + i + j) % guests.length], date, time, party, null, 'confirmed'));
